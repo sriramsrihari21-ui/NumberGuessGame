@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="A quick, polished number guessing game. Guess the secret number from 1 to 100.">
+  <title>Number Guess — A little game of chance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Number Guess home">
+        <span class="brand-mark" aria-hidden="true">?</span>
+        <span>NUMBER<span class="brand-light">GUESS</span></span>
+      </a>
+      <span class="topbar-note"><span class="live-dot" aria-hidden="true"></span> A little game of chance</span>
+    </header>
+
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="card-decoration decoration-one" aria-hidden="true"></div>
+      <div class="card-decoration decoration-two" aria-hidden="true"></div>
+
+      <div class="game-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT GUESS IS THE ONE</div>
+        <h1 id="game-title">Find the <span>number.</span></h1>
+        <p class="intro">I'm thinking of a number between <strong>1 and 100</strong>.<br class="desktop-break"> Can you figure it out?</p>
+
+        <div class="range-display" aria-label="Number range">
+          <div class="range-number">01</div>
+          <div class="range-track"><span class="range-track-dot"></span></div>
+          <div class="range-number">100</div>
+        </div>
+
+        <form id="guess-form" class="guess-form" novalidate>
+          <label for="guess-input">ENTER YOUR GUESS</label>
+          <div class="input-row">
+            <div class="input-wrap">
+              <span class="input-hash" aria-hidden="true">#</span>
+              <input
+                id="guess-input"
+                name="guess"
+                type="number"
+                min="1"
+                max="100"
+                inputmode="numeric"
+                placeholder="e.g. 42"
+                autocomplete="off"
+                aria-describedby="feedback"
+                required
+              >
+            </div>
+            <button class="guess-button" type="submit">
+              <span>Make a guess</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+
+        <p id="feedback" class="feedback" aria-live="polite" role="status">Take your first shot. Trust your instincts.</p>
+
+        <div class="game-footer">
+          <div class="attempts" aria-live="polite">
+            <span class="attempts-icon" aria-hidden="true">↗</span>
+            <span><strong id="attempt-count">0</strong> <span id="attempt-label">attempts</span></span>
+          </div>
+          <button id="restart-button" class="restart-button" type="button">
+            <span aria-hidden="true">↻</span> Start over
+          </button>
+        </div>
+      </div>
+
+      <div class="side-note" aria-hidden="true">
+        <span>01 — 100</span>
+        <span class="side-note-line"></span>
+        <span>THINK • GUESS • REPEAT</span>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>MADE FOR THE CURIOUS</span>
+      <span class="footer-star" aria-hidden="true">✳</span>
+      <span>TAKE A CHANCE</span>
+    </footer>
+  </main>
+</body>
+</html>
