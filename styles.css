@@ -17,12 +17,28 @@
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0;
+  overflow-x: hidden;
+  isolation: isolate;
   background:
+    radial-gradient(ellipse at 14% 12%, rgba(107, 79, 205, 0.17), transparent 35%),
+    radial-gradient(ellipse at 88% 84%, rgba(58, 113, 104, 0.13), transparent 34%),
     radial-gradient(ellipse at 50% 43%, rgba(52, 65, 87, 0.2), transparent 48%),
     #101522;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: -35%;
+  background:
+    radial-gradient(ellipse at 35% 45%, rgba(108, 80, 207, 0.11), transparent 28%),
+    radial-gradient(ellipse at 68% 58%, rgba(200, 241, 105, 0.06), transparent 25%);
+  content: "";
+  animation: ambient-drift 18s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 button,
@@ -102,10 +118,145 @@ a:focus-visible {
   margin: auto;
   padding: 69px 80px 48px;
   overflow: hidden;
-  border: 1px solid rgba(179, 192, 220, 0.1);
+  border: 1px solid transparent;
   border-radius: 20px;
-  background: linear-gradient(145deg, rgba(29, 36, 52, 0.98), rgba(23, 29, 42, 0.98));
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.025);
+  background:
+    linear-gradient(145deg, rgba(29, 36, 52, 0.97), rgba(23, 29, 42, 0.98)) padding-box,
+    linear-gradient(140deg, rgba(200, 241, 105, 0.29), rgba(179, 192, 220, 0.08) 36%, rgba(135, 117, 215, 0.2)) border-box;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.32), 0 0 70px rgba(112, 91, 188, 0.08), inset 0 1px rgba(255, 255, 255, 0.04);
+  animation: card-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.game-card::after {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 241, 105, 0.58), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.leaderboard-card {
+  width: min(100%, 790px);
+  margin: 0 auto 28px;
+  padding: 27px 32px 25px;
+  border: 1px solid rgba(179, 192, 220, 0.1);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(29, 36, 52, 0.84), rgba(23, 29, 42, 0.88));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16), inset 0 1px rgba(255, 255, 255, 0.025);
+  animation: card-arrive 650ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.leaderboard-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.leaderboard-heading .eyebrow {
+  font-size: 9px;
+}
+
+.leaderboard-heading h2 {
+  margin: 10px 0 0;
+  color: #f5f6fa;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+.leaderboard-heading h2 span {
+  color: var(--accent);
+}
+
+.leaderboard-cap {
+  padding: 6px 9px;
+  border: 1px solid rgba(200, 241, 105, 0.2);
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(200, 241, 105, 0.055);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.leaderboard-status {
+  margin: 9px 0 15px;
+  color: #8790a3;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.leaderboard-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leaderboard-row {
+  display: grid;
+  min-height: 47px;
+  grid-template-columns: 35px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border: 1px solid rgba(178, 190, 216, 0.075);
+  border-radius: 9px;
+  background: rgba(13, 18, 29, 0.28);
+  animation: feedback-arrive 220ms ease both;
+}
+
+.leaderboard-rank {
+  color: #818a9e;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.leaderboard-row:first-child .leaderboard-rank {
+  color: var(--accent);
+}
+
+.leaderboard-details {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.leaderboard-difficulty {
+  color: #e6e9ef;
+  font-size: 11px;
+}
+
+.leaderboard-attempts {
+  overflow: hidden;
+  color: #818a9e;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard-score {
+  color: var(--accent);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.leaderboard-empty {
+  padding: 15px 12px;
+  border: 1px dashed rgba(178, 190, 216, 0.13);
+  border-radius: 9px;
+  color: #929bad;
+  font-size: 11px;
+  text-align: center;
 }
 
 .game-content {
@@ -127,6 +278,7 @@ a:focus-visible {
   right: -197px;
   width: 460px;
   height: 460px;
+  animation: orbit-drift 22s ease-in-out infinite alternate;
 }
 
 .decoration-two {
@@ -134,6 +286,7 @@ a:focus-visible {
   right: -147px;
   width: 360px;
   height: 360px;
+  animation: orbit-drift 16s ease-in-out infinite alternate-reverse;
 }
 
 .eyebrow {
@@ -177,11 +330,126 @@ h1 span {
   font-weight: 600;
 }
 
+.difficulty-picker {
+  min-width: 0;
+  margin: 25px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.difficulty-picker legend {
+  margin-bottom: 10px;
+  color: #aeb5c4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.difficulty-option {
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.difficulty-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.difficulty-card {
+  display: flex;
+  min-height: 57px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 12px;
+  border: 1px solid #353d4f;
+  border-radius: 9px;
+  background: rgba(13, 18, 29, 0.3);
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.difficulty-name {
+  color: #e5e8ef;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.difficulty-range {
+  color: #8c94a7;
+  font-size: 10px;
+}
+
+.difficulty-option:hover .difficulty-card {
+  transform: translateY(-1px);
+  border-color: #687185;
+}
+
+.difficulty-option input:checked + .difficulty-card {
+  border-color: rgba(200, 241, 105, 0.68);
+  background: linear-gradient(140deg, rgba(200, 241, 105, 0.12), rgba(200, 241, 105, 0.035));
+  box-shadow: inset 0 0 0 1px rgba(200, 241, 105, 0.1);
+}
+
+.difficulty-option input:checked + .difficulty-card .difficulty-name {
+  color: var(--accent);
+}
+
+.difficulty-option input:focus-visible + .difficulty-card {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.start-button {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 8px;
+  color: #17200c;
+  background: linear-gradient(135deg, #d6ff8c, #bce85b);
+  box-shadow: 0 7px 20px rgba(161, 206, 75, 0.14), inset 0 1px rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #e1ffac, #c8f169);
+  box-shadow: 0 10px 24px rgba(161, 206, 75, 0.24), inset 0 1px rgba(255, 255, 255, 0.65);
+}
+
+.start-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.start-button span {
+  font-size: 17px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 .range-display {
   display: flex;
   align-items: center;
   gap: 17px;
-  margin: 31px 0 34px;
+  margin: 22px 0 25px;
 }
 
 .range-number {
@@ -228,6 +496,7 @@ h1 span {
   border-color: var(--accent);
   background: var(--accent);
   box-shadow: 0 0 12px rgba(200, 241, 105, 0.4);
+  animation: dot-pulse 2.4s ease-in-out infinite;
 }
 
 .guess-form label {
@@ -304,20 +573,29 @@ h1 span {
   border: 0;
   border-radius: 8px;
   color: #17200c;
-  background: var(--accent);
+  background: linear-gradient(135deg, #d6ff8c, #bce85b);
   cursor: pointer;
   font-size: 12px;
   font-weight: 700;
-  transition: background 160ms ease, transform 160ms ease;
+  box-shadow: 0 7px 20px rgba(161, 206, 75, 0.14), inset 0 1px rgba(255, 255, 255, 0.55);
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .guess-button:hover {
-  transform: translateY(-1px);
-  background: #d7ff86;
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #e1ffac, #c8f169);
+  box-shadow: 0 10px 24px rgba(161, 206, 75, 0.24), inset 0 1px rgba(255, 255, 255, 0.65);
 }
 
 .guess-button:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 3px 10px rgba(161, 206, 75, 0.13);
+}
+
+.guess-button:disabled {
+  cursor: default;
+  opacity: 0.62;
+  box-shadow: none;
 }
 
 .button-arrow {
@@ -329,25 +607,31 @@ h1 span {
   margin: 14px 0 20px;
   color: #a7afbf;
   font-size: 12px;
+  line-height: 1.6;
+  transition: color 180ms ease;
 }
 
 .feedback[data-state="high"],
 .feedback[data-state="low"] {
   color: #f4c778;
+  animation: feedback-arrive 220ms ease both;
 }
 
 .feedback[data-state="won"] {
   color: var(--accent);
+  animation: feedback-arrive 320ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .feedback[data-state="error"] {
   color: #ff9a9a;
+  animation: feedback-arrive 220ms ease both;
 }
 
 .game-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding-top: 20px;
   border-top: 1px solid rgba(178, 190, 216, 0.11);
 }
@@ -371,23 +655,62 @@ h1 span {
   font-size: 16px;
 }
 
+.score-status {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-left: auto;
+  color: #a8afbf;
+}
+
+.score-label {
+  color: #828b9e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.score-status strong {
+  color: var(--accent);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+}
+
+.score-unit {
+  color: #a8afbf;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+}
+
 .restart-button {
-  padding: 7px 0 7px 10px;
-  border: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(178, 190, 216, 0.14);
+  border-radius: 999px;
   color: #aeb5c4;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.025);
   cursor: pointer;
   font-size: 11px;
-  transition: color 160ms ease;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
 .restart-button:hover {
   color: var(--accent);
+  border-color: rgba(200, 241, 105, 0.35);
+  background: rgba(200, 241, 105, 0.07);
+  transform: translateY(-1px);
 }
 
 .restart-button span {
   margin-right: 5px;
   font-size: 15px;
+  display: inline-block;
+  vertical-align: -1px;
+  transition: transform 280ms ease;
+}
+
+.restart-button:hover span {
+  transform: rotate(-45deg);
 }
 
 .side-note {
@@ -425,11 +748,12 @@ h1 span {
 .footer-star {
   color: var(--accent);
   font-size: 13px;
+  animation: star-turn 18s linear infinite;
 }
 
 @media (max-width: 640px) {
   .page-shell {
-    width: min(100% - 32px, 480px);
+    width: min(calc(100% - 32px), 480px);
   }
 
   .topbar {
@@ -442,8 +766,13 @@ h1 span {
 
   .game-card {
     min-height: auto;
-    padding: 48px 25px 33px;
+    padding: clamp(32px, 9vw, 48px) clamp(18px, 6vw, 25px) 30px;
     border-radius: 16px;
+  }
+
+  .leaderboard-card {
+    margin-bottom: 20px;
+    padding: 22px 18px 19px;
   }
 
   .game-content {
@@ -458,6 +787,19 @@ h1 span {
     font-size: 13px;
   }
 
+  .difficulty-picker {
+    margin-top: 21px;
+  }
+
+  .difficulty-options {
+    gap: 7px;
+  }
+
+  .difficulty-card {
+    min-height: 54px;
+    padding: 8px 10px;
+  }
+
   .side-note {
     display: none;
   }
@@ -465,12 +807,33 @@ h1 span {
   .page-footer {
     min-height: 58px;
     font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+}
+
+@media (max-width: 390px) {
+  .game-footer {
+    gap: 8px;
+  }
+
+  .score-status {
+    gap: 4px;
+  }
+
+  .score-label {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .restart-button {
+    padding: 7px 9px;
+    font-size: 10px;
   }
 }
 
 @media (max-width: 390px) {
   .page-shell {
-    width: min(100% - 24px, 480px);
+    width: min(calc(100% - 24px), 480px);
   }
 
   .topbar-note {
@@ -478,16 +841,134 @@ h1 span {
     font-size: 9px;
   }
 
+  .difficulty-options {
+    gap: 6px;
+  }
+
+  .difficulty-card {
+    padding-inline: 8px;
+  }
+
+  .difficulty-name {
+    font-size: 11px;
+  }
+
   .input-row {
     flex-direction: column;
   }
 
+  .input-wrap,
   .guess-button {
     width: 100%;
   }
 
+  .guess-button {
+    justify-content: space-between;
+    padding-inline: 16px;
+  }
+
   .feedback {
     margin-bottom: 16px;
+  }
+
+  .leaderboard-row {
+    grid-template-columns: 27px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-inline: 9px;
+  }
+
+  .leaderboard-details {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .brand-mark {
+    width: 25px;
+    height: 25px;
+  }
+
+  .topbar-note {
+    font-size: 8px;
+  }
+
+  .eyebrow {
+    gap: 7px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .page-footer {
+    gap: 9px;
+    font-size: 7px;
+  }
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(2%, 1%, 0) scale(1.05);
+  }
+}
+
+@keyframes orbit-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-12px, 10px, 0);
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(200, 241, 105, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 16px rgba(200, 241, 105, 0.75);
+  }
+}
+
+@keyframes feedback-arrive {
+  from {
+    opacity: 0.55;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes star-turn {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -496,6 +977,8 @@ h1 span {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

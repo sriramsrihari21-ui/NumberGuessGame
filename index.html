@@ -29,15 +29,44 @@
       <div class="game-content">
         <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT GUESS IS THE ONE</div>
         <h1 id="game-title">Find the <span>number.</span></h1>
-        <p class="intro">I'm thinking of a number between <strong>1 and 100</strong>.<br class="desktop-break"> Can you figure it out?</p>
+        <p class="intro">Pick your challenge, then see if you can find my number.</p>
 
-        <div class="range-display" aria-label="Number range">
+        <fieldset class="difficulty-picker">
+          <legend>CHOOSE DIFFICULTY</legend>
+          <div class="difficulty-options">
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="easy">
+              <span class="difficulty-card">
+                <span class="difficulty-name">Easy</span>
+                <span class="difficulty-range">1–50</span>
+              </span>
+            </label>
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="medium" checked>
+              <span class="difficulty-card">
+                <span class="difficulty-name">Medium</span>
+                <span class="difficulty-range">1–100</span>
+              </span>
+            </label>
+            <label class="difficulty-option">
+              <input type="radio" name="difficulty" value="hard">
+              <span class="difficulty-card">
+                <span class="difficulty-name">Hard</span>
+                <span class="difficulty-range">1–500</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="range-display" aria-label="Selected number range">
           <div class="range-number">01</div>
           <div class="range-track"><span class="range-track-dot"></span></div>
-          <div class="range-number">100</div>
+          <div id="range-max" class="range-number">100</div>
         </div>
 
-        <form id="guess-form" class="guess-form" novalidate>
+        <button id="start-button" class="start-button" type="button">Start game <span aria-hidden="true">↗</span></button>
+
+        <form id="guess-form" class="guess-form" novalidate hidden>
           <label for="guess-input">ENTER YOUR GUESS</label>
           <div class="input-row">
             <div class="input-wrap">
@@ -53,33 +82,50 @@
                 autocomplete="off"
                 aria-describedby="feedback"
                 required
+                disabled
               >
             </div>
-            <button class="guess-button" type="submit">
+            <button class="guess-button" type="submit" disabled>
               <span>Make a guess</span>
               <span class="button-arrow" aria-hidden="true">↗</span>
             </button>
           </div>
         </form>
 
-        <p id="feedback" class="feedback" aria-live="polite" role="status">Take your first shot. Trust your instincts.</p>
+        <p id="feedback" class="feedback" aria-live="polite" role="status">Choose a difficulty to set your number range.</p>
 
         <div class="game-footer">
           <div class="attempts" aria-live="polite">
             <span class="attempts-icon" aria-hidden="true">↗</span>
             <span><strong id="attempt-count">0</strong> <span id="attempt-label">attempts</span></span>
           </div>
-          <button id="restart-button" class="restart-button" type="button">
+          <div class="score-status" aria-live="polite" aria-label="Current score">
+            <span class="score-label">SCORE</span>
+            <strong><span id="score-count">100</span><span class="score-unit"> pts</span></strong>
+          </div>
+          <button id="restart-button" class="restart-button" type="button" hidden>
             <span aria-hidden="true">↻</span> Start over
           </button>
         </div>
       </div>
 
       <div class="side-note" aria-hidden="true">
-        <span>01 — 100</span>
+        <span id="range-note">01 — 100</span>
         <span class="side-note-line"></span>
         <span>THINK • GUESS • REPEAT</span>
       </div>
+    </section>
+
+    <section class="leaderboard-card" aria-labelledby="leaderboard-title">
+      <div class="leaderboard-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> LOCAL BESTS</div>
+          <h2 id="leaderboard-title">Leaderboard<span>.</span></h2>
+        </div>
+        <span class="leaderboard-cap">TOP 5</span>
+      </div>
+      <p id="leaderboard-status" class="leaderboard-status" aria-live="polite">Scores are saved in this browser.</p>
+      <ol id="leaderboard-list" class="leaderboard-list" aria-label="Top scores"></ol>
     </section>
 
     <footer class="page-footer">
